@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChileGraph</title>
+<meta name="description" content="One GraphQL API over public Chile data: earthquakes, weather and holidays, with live subscriptions. The engine runs in your browser tab.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>ChileGraph</h1>
+  <p class="lead">One GraphQL API over three public feeds: earthquakes (USGS), weather (Open-Meteo) and holidays (Nager.Date). Ask across all three in one request.</p>
+  <p id="where" class="where" role="status">Starting</p>
+</header>
+<main>
+  <section class="card map" aria-labelledby="map-title">
+    <h2 id="map-title">Chile right now</h2>
+    <p id="map-line" class="soft">Loading</p>
+    <div id="map"></div>
+    <p class="legend" id="legend"></p>
+    <p id="holiday" class="holiday"></p>
+    <p id="map-cost" class="soft"></p>
+    <div class="live">
+      <button type="button" id="live">Start the live feed</button>
+      <span class="soft" id="live-state" role="status">A subscription: replays the last 48 hours, then waits for new quakes.</span>
+      <ol id="events" class="events" aria-label="Quakes from the subscription, newest first"></ol>
+    </div>
+    <details id="table-box">
+      <summary>The quakes on the map as a table</summary>
+      <div class="scroll"><table id="table"><thead><tr><th scope="col">Magnitude</th><th scope="col">Where</th><th scope="col">When</th><th scope="col">Nearest city</th><th scope="col">Ask</th></tr></thead><tbody></tbody></table></div>
+    </details>
+  </section>
+
+  <section class="card explorer" aria-labelledby="ex-title">
+    <h2 id="ex-title">Ask it yourself</h2>
+    <div id="examples" class="examples" role="group" aria-label="Example requests"></div>
+    <label for="query">Request</label>
+    <textarea id="query" rows="13" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+    <label for="variables">Variables (JSON)</label>
+    <textarea id="variables" rows="2" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+    <div class="row">
+      <button type="button" id="run">Run</button>
+      <button type="button" id="stop" class="quiet" hidden>Stop the stream</button>
+      <span class="soft">Ctrl + Enter runs too.</span>
+    </div>
+    <fieldset id="breakers" hidden>
+      <legend>Switch a feed off and ask again: the answer keeps everything that did not need it</legend>
+    </fieldset>
+    <h3>What it cost</h3>
+    <div id="cost" class="cost" role="status">Nothing asked yet.</div>
+    <h3>Answer</h3>
+    <pre id="answer" class="answer" tabindex="0" aria-label="Answer">Nothing asked yet.</pre>
+  </section>
+
+  <section class="card schema" aria-labelledby="schema-title">
+    <h2 id="schema-title">The schema</h2>
+    <p class="soft">Read from the API itself with an introspection query.</p>
+    <div id="schema"></div>
+  </section>
+</main>
+<footer>
+  <p>Data: <a href="https://earthquake.usgs.gov/fdsnws/event/1/">USGS Earthquake Catalog</a> (public domain), <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a> (CC BY 4.0), <a href="https://date.nager.at/">Nager.Date</a>. Source: <a href="https://github.com/LukasCS/chilegraph">github.com/LukasCS/chilegraph</a></p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
